@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-emerald-main: #0C3B2E;
+    --color-emerald-dark: #06231B;
+    --color-emerald-light: #165744;
+    --color-gold: #FFE600;
+    --color-gold-bright: #FFF066;
+    --color-pink: #FF0066;
+    --color-cyan: #00F0FF;
+    --color-bg-dark: #080C0A;
+  }
+
+  body {
+    background-color: var(--color-bg-dark);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-serif-luxury {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-display-grotesk {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-devanagari {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: rgba(12, 59, 46, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 230, 0, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 15, 13, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-glow-gold {
+  box-shadow: 0 0 25px rgba(255, 230, 0, 0.35);
+}
+
+.neon-glow-pink {
+  box-shadow: 0 0 25px rgba(255, 0, 102, 0.4);
+}
+
+.neon-glow-emerald {
+  box-shadow: 0 0 30px rgba(12, 59, 46, 0.6);
+}
+
+.badge-stamp {
+  background: linear-gradient(135deg, #FFE600 0%, #FF9900 100%);
+  color: #000000;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.3)
+  );
+  background-size: 100% 4px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080C0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #165744;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFE600;
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
+
+/* Pulsing Badge Indicator */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.pulse-active {
+  animation: pulse-ring 2s infinite ease-in-out;
+}
